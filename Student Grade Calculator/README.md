@@ -3,7 +3,7 @@
 *A smarter way to calculate, track and understand academic performance.*
 
 ## Live demo
-- Netlify: Deployment URL not supplied; live status is unverified.
+- Netlify: https://eduly-grade-calculator.netlify.app/
 - Vercel: Deployment URL not supplied; live status is unverified.
 
 ## Team
