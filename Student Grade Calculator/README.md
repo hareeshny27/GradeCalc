@@ -4,7 +4,7 @@
 
 ## Live demo
 - Netlify: https://eduly-grade-calculator.netlify.app/
-- Vercel: Deployment URL not supplied; live status is unverified.
+- Vercel: https://eduly-grade-calculator.vercel.app/
 
 ## Team
 | Name | Contribution |
