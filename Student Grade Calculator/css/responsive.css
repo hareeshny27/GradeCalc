@@ -1,0 +1,66 @@
+@media (max-width:700px){
+  body{padding-left:0}
+  #sidebar{width:260px;transform:translateX(-100%)}
+  #sidebar.open{transform:none;width:260px}
+  #sidebar span{opacity:1}
+  #menu{display:block}
+  header time{display:none}
+  .page{padding:24px 12px}
+  .row{grid-template-columns:2fr 1fr 1fr 1fr 40px;gap:4px}
+  .row input,.row button{padding:8px 4px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  @page{size:A4;margin:12mm}
+  :root,:root.light{--bg:#fff;--card:#fff;--text:#000;--line:#999}
+  body{padding:0}
+  #sidebar,header:not(.report-header),footer:not(.report-signatures),form,#planner,#live,#tools,.page:not(:nth-child(2)){display:none!important}
+  #track{transform:none!important;display:block}
+  .page{padding:0}
+  #report{font-size:9pt;line-height:1.25;padding:0;border:0}
+  #report table{font-size:9pt}
+  #report th,#report td{padding:4px}
+  #report .sign{margin-top:24px}
+  .report-card,.report-card *,
+  .preview-report,.preview-report *{
+    color:#000!important;
+    background-color:#fff!important;
+    border-color:#000!important;
+    box-shadow:none!important;
+  }
+  .report-card,.preview-report{background:#fff!important}
+  body.previewing #track{display:none!important}
+  body.previewing #printPreview[hidden]{display:block!important}
+  body.previewing #printPreview{
+    position:static;
+    display:block!important;
+    padding:0;
+    overflow:visible;
+    background:#fff;
+  }
+  body.previewing .preview-toolbar{display:none!important}
+  body.previewing .preview-report{
+    width:100%;
+    min-height:0;
+    margin:0;
+    padding:0;
+    box-shadow:none;
+  }
+  body.previewing .report-card{font-size:9pt}
+  body.previewing .report-header{padding-bottom:8pt}
+  body.previewing .report-student,
+  body.previewing .report-results,
+  body.previewing .report-analysis{margin-top:10pt}
+  body.previewing .report-student dl div{padding:5pt 7pt}
+  body.previewing .report-table th,
+  body.previewing .report-table td{padding:5pt 6pt;font-size:8pt}
+  body.previewing .report-summary{margin-top:8pt}
+  body.previewing .report-summary>div{min-height:48pt;padding:6pt}
+  body.previewing .report-signatures{margin-top:28pt}
+}
+@media print{
+  body::before,body::after,#toast{display:none}
+  body.print-records .page:nth-child(3){display:block!important}
+  body.print-records .page:nth-child(2),body.print-records .page:nth-child(3)>:not(.scroll),
+  body.print-records tr.skip,body.print-records th:last-child,body.print-records td:last-child{display:none!important}
+}

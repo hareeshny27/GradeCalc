@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Eduly | Academic Management</title>
+<link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./css/responsive.css">
+<link rel="stylesheet" href="./css/motion.css">
+</head>
+<body>
+<nav id="sidebar" aria-label="Main navigation">
+  <b class="logo"><i class="logo-cap" aria-hidden="true"><i></i></i><span> Eduly</span></b>
+  <div class="nav-group">
+    <button class="nav-group-toggle" type="button" aria-expanded="true">OVERVIEW</button>
+    <div class="nav-group-items">
+      <button data-page="0" class="active" title="Dashboard">⌂<span>Dashboard</span></button>
+      <button data-page="5" title="Analytics">▥<span>Analytics</span></button>
+    </div>
+  </div>
+  <div class="nav-group">
+    <button class="nav-group-toggle" type="button" aria-expanded="true">ACADEMIC</button>
+    <div class="nav-group-items">
+      <button data-page="2" title="Students">☰<span>Students</span></button>
+      <button data-page="6" title="Subjects">▤<span>Subjects</span></button>
+      <button data-page="1" title="Marks and grades">✎<span>Marks &amp; Grades</span></button>
+      <button data-page="4" title="Attendance">✓<span>Attendance</span></button>
+    </div>
+  </div>
+  <div class="nav-group">
+    <button class="nav-group-toggle" type="button" aria-expanded="true">PERFORMANCE</button>
+    <div class="nav-group-items">
+      <button data-page="7" title="Top performers and progress">★<span>Performance</span></button>
+      <button data-page="8" title="Reports">▧<span>Reports</span></button>
+    </div>
+  </div>
+  <div class="nav-group">
+    <button class="nav-group-toggle" type="button" aria-expanded="true">SCHEDULE &amp; COMMUNICATION</button>
+    <div class="nav-group-items">
+      <button data-page="9" title="Timetable and examinations">▦<span>Schedule &amp; Exams</span></button>
+      <button data-page="10" title="Announcements and notifications">◉<span>Communications</span></button>
+    </div>
+  </div>
+  <div class="nav-group">
+    <button class="nav-group-toggle" type="button" aria-expanded="true">SYSTEM</button>
+    <div class="nav-group-items">
+      <button data-page="3" title="Settings">⚙<span>Settings</span></button>
+    </div>
+  </div>
+</nav>
+<header>
+  <button id="menu" aria-label="Open menu">☰</button>
+  <button id="sidebarCollapse" aria-label="Collapse sidebar" title="Collapse sidebar">☰</button>
+  <h1 id="title">Dashboard</h1>
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><span>Overview</span><b aria-hidden="true">/</b><span id="breadcrumbCurrent">Dashboard</span></nav>
+  <div class="global-search">
+    <input id="globalSearch" type="search" placeholder="Search students, subjects, pages..." autocomplete="off" aria-label="Search the workspace" aria-controls="globalSearchResults">
+    <div id="globalSearchResults" role="listbox" hidden></div>
+  </div>
+  <button id="notificationButton" type="button" aria-label="Open notifications">♧<span id="notificationCount" hidden></span></button>
+  <div class="profile-menu">
+    <button id="profileButton" type="button" aria-expanded="false"><span id="profileInitial">A</span><span id="profileName">Admin</span></button>
+    <div id="profileDropdown" hidden>
+      <strong id="profileDropdownName">Administrator</strong>
+      <small id="profileDropdownEmail"></small>
+      <button id="profileSettings" type="button">Profile settings</button>
+    </div>
+  </div>
+  <time id="today"></time>
+  <button id="rope" aria-label="Switch theme" title="Switch light or dark theme">
+    <i aria-hidden="true"></i>
+    <span class="theme-handle" aria-hidden="true">
+      <b class="orbit-trail"></b>
+      <b class="celestial-orb"><em></em></b>
+      <small></small>
+    </span>
+  </button>
+</header>
+<button id="commandButton" class="command-button" aria-label="Open command palette">⌘</button>
+<div id="commandPalette" class="command-palette" hidden>
+  <div class="command-dialog" role="dialog" aria-modal="true" aria-label="Quick commands">
+    <input id="commandSearch" type="search" placeholder="Type a command..." autocomplete="off">
+    <div id="commandList"></div>
+  </div>
+</div>
+<main>
+<div id="track">
+  <section class="page">
+    <div class="welcome dashboard-welcome">
+      <div>
+        <p class="eyebrow">Academic analytics dashboard</p>
+        <h2 data-text-motion="word">Welcome back to <span class="motion-gradient-text">Eduly</span></h2>
+        <p>Your academic progress and student performance at a glance.</p>
+      </div>
+      <div class="welcome-illustration" aria-hidden="true">
+        <span class="floating-book"><i></i><b></b></span>
+        <span class="book one"></span>
+        <span class="book two"></span>
+        <span class="spark">✦</span>
+        <i class="star star-one">✦</i>
+        <i class="star star-two">✦</i>
+        <i class="star star-three">✦</i>
+      </div>
+    </div>
+    <div id="stats" class="grid"></div>
+    <div class="dashboard-grid">
+      <section class="dashboard-panel performance-panel">
+        <div class="panel-title"><h3 data-text-motion="word">Academic performance</h3><span>Saved records</span></div>
+        <div id="performanceChart" class="performance-chart"></div>
+      </section>
+      <section class="dashboard-panel subject-panel">
+        <div class="panel-title"><h3 data-text-motion="word">Grade distribution</h3><span>All students</span></div>
+        <div id="dist" class="distribution"></div>
+      </section>
+      <section class="dashboard-panel calculator-panel">
+        <div class="panel-title"><h3 data-text-motion="word">Grade calculator</h3><span>Quick result</span></div>
+        <label>Marks obtained<input id="dashMarks" inputmode="decimal" placeholder="85"></label>
+        <label>Total marks<input id="dashMax" inputmode="decimal" placeholder="100"></label>
+        <button class="primary" id="dashCalculate">Calculate</button>
+        <div id="dashGrade" class="dash-grade">Enter marks to preview your grade</div>
+      </section>
+      <section class="dashboard-panel recent-panel">
+        <div class="panel-title"><h3 data-text-motion="word">Recent records</h3><button type="button" class="text-action" data-page="2">View students</button></div>
+        <ul id="recent"></ul>
+      </section>
+    </div>
+      <div class="dashboard-lower">
+        <section class="dashboard-panel">
+          <div class="panel-title"><h3>Top performers</h3><button type="button" class="text-action" data-page="7">View rankings</button></div>
+          <div id="dashboardLeaders"></div>
+        </section>
+        <section class="dashboard-panel">
+          <div class="panel-title"><h3>Upcoming examinations</h3><button type="button" class="text-action" data-page="9">View schedule</button></div>
+          <div id="dashboardEvents"></div>
+        </section>
+        <section class="dashboard-panel">
+          <div class="panel-title"><h3>Quick actions</h3></div>
+          <div class="quick-actions">
+            <button type="button" data-page="1">Add student</button>
+            <button type="button" data-page="1">Enter marks</button>
+            <button type="button" data-page="4">Mark attendance</button>
+            <button type="button" data-page="8">Generate report</button>
+          </div>
+        </section>
+      </div>
+  </section>
+
+  <section class="page">
+      <div class="page-heading"><div><p class="eyebrow">Academic management</p><h2>Marks &amp; Grades</h2><p>Enter marks, calculate weighted grades, and generate student reports.</p></div></div>
+    <form id="form" novalidate>
+      <div class="grid">
+        <label>School name<input id="school"></label>
+        <label>Student name<input id="name"></label>
+        <label>Roll number<input id="roll" list="studentAutoFill" autocomplete="off"></label>
+        <label>Department<input id="department"></label>
+        <label>Year<input id="year"></label>
+        <label>Section<input id="section"></label>
+        <label>Semester<input id="sem"></label>
+        <label>Teacher remarks<textarea id="remarks" rows="2"></textarea></label>
+      </div>
+      <div class="row head"><span>Subject</span><span>Marks</span><span>Max</span><span>Credits</span></div>
+      <div id="rows"></div>
+      <p class="form-hint">Drag the grip to reorder subjects. Shortcuts: Alt+↑/↓ moves a subject; Alt+Insert adds one; Alt+Delete removes one.</p>
+      <label>Bulk entry, one subject per line: name, marks, max, credits<textarea id="bulk" rows="3"></textarea></label>
+      <button type="button" id="bulkAdd">Add these subjects</button>
+      <p id="errors" role="alert"></p>
+      <p id="nextGradeHint" class="form-hint" aria-live="polite"></p>
+      <button type="button" id="add">Add subject</button>
+      <button class="primary">Calculate and save</button>
+      <button type="button" id="new">New student</button>
+    </form>
+    <datalist id="studentAutoFill"></datalist>
+    <datalist id="subjectCatalog"></datalist>
+    <section class="simulator-panel">
+      <div class="panel-title"><h3>What-if simulator</h3><span>Live preview</span></div>
+      <label>Current percentage<input id="simCurrent" type="range" min="0" max="100" value="75"></label>
+      <label>Upcoming marks<input id="simUpcoming" type="range" min="0" max="100" value="85"></label>
+      <div id="simResult" class="sim-result"></div>
+    </section>
+    <div id="planner">
+      <label>Target GPA<input id="target" inputmode="decimal" placeholder="8.5"></label>
+      <button id="plan">Show marks needed</button>
+      <p id="planout"></p>
+    </div>
+    <p id="live" aria-live="polite"></p>
+    <article id="report" hidden></article>
+    <div id="tools" hidden>
+      <button id="print">Print report card</button>
+      <label>Class totals (comma or new line)<textarea id="list" rows="3"></textarea></label>
+      <button id="rank">Find rank</button>
+      <p id="rankout"></p>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="page-heading"><div><p class="eyebrow">Academic management</p><h2>Students</h2><p>Search saved student records, review performance, and manage reports.</p></div><button type="button" class="primary" data-page="1">Add student</button></div>
+    <section class="workspace-panel">
+      <div class="filter-row">
+        <label>Search<input id="search" type="search" placeholder="Name or student ID"></label>
+        <label>Department<select id="studentDepartment"><option value="all">All departments</option></select></label>
+        <label>Result<select id="filter"><option value="all">All results</option><option value="pass">Passed</option><option value="fail">Failed</option></select></label>
+        <label>Sort by<select id="sort"><option value="name">Name</option><option value="percentage">Percentage</option><option value="gpa">GPA</option></select></label>
+      </div>
+      <div class="table-actions"><span id="studentCount" aria-live="polite"></span><button id="csv" type="button">Export CSV</button><button id="studentImportTemplate" type="button">Import template</button><label class="file-action">Import CSV<input id="studentImport" type="file" accept=".csv,text/csv"></label><button id="printSelected" type="button">Print selected</button><button id="printSelectedReports" type="button">Print report cards</button><button id="undo" type="button">Undo delete</button></div>
+      <p class="form-hint">Import columns: name, roll, department, year, section, semester, subject, marks, max, credits, remarks. Use one row per subject.</p>
+      <p id="studentImportMessage" role="status"></p>
+      <div class="scroll"><table><thead><tr><th>Select</th><th>Student ID</th><th>Name</th><th>Department</th><th>Semester</th><th>Total marks</th><th>GPA</th><th>Grade</th><th>Status</th><th>Actions</th></tr></thead><tbody id="records"></tbody></table></div>
+      <div class="pagination"><button id="studentsPrev" type="button">Previous</button><span id="studentsPage"></span><button id="studentsNext" type="button">Next</button></div>
+    </section>
+    <section id="studentProfile" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="studentProfileTitle">
+      <div class="modal-card"><button id="studentProfileClose" type="button" class="modal-close" aria-label="Close student profile">×</button><div id="studentProfileContent"></div></div>
+    </section>
+  </section>
+
+  <section class="page">
+    <div class="page-heading"><div><p class="eyebrow">System</p><h2>Settings</h2><p>Manage your profile, grading scale, and local data.</p></div></div>
+    <section class="workspace-panel"><h3>Admin profile</h3>
+      <form id="profileForm" class="compact-form">
+        <label>Display name<input id="adminName" required></label><label>Email<input id="adminEmail" type="email"></label><label>Institution<input id="institutionName"></label>
+        <button class="primary" type="submit">Save profile</button><p id="profileMessage" role="status"></p>
+      </form>
+    </section>
+    <section class="workspace-panel"><h3>Academic configuration</h3>
+    <label>Grade band labels<select id="gradeLanguage"><option value="en">English</option><option value="hi">Hindi</option><option value="ta">Tamil</option></select></label>
+    <label>Pass mark (%)<input id="passmark" inputmode="decimal"></label>
+    <div id="bands"></div>
+    <p id="schemeMsg" role="alert"></p>
+    <button type="button" id="previewScheme">Preview grade impact</button>
+    <div id="schemePreview" class="scheme-preview" aria-live="polite"></div>
+    <button class="primary" id="saveScheme">Save rules</button>
+    <button id="resetScheme">Reset to default</button>
+    <button id="clear">Delete all records</button>
+    </section>
+    <section class="workspace-panel">
+    <h3>Backup</h3>
+    <button id="backup">Download backup</button>
+    <label>Restore from backup<input id="restore" type="file" accept=".json"></label>
+    <h3>How to use</h3>
+    <p>Use the sidebar to access academic modules. Shortcuts: Alt + 1 to 9 switches to the first nine pages.</p>
+    </section>
+  </section>
+
+  <section class="page">
+    <div class="page-heading"><div><p class="eyebrow">Academic management</p><h2>Attendance</h2><p>Record daily attendance and review attendance history.</p></div></div>
+    <div id="attendanceOverview" class="grid"></div>
+    <section class="workspace-panel">
+    <label>Student<select id="who"></select></label>
+    <label>Date<input id="date" type="date"></label>
+    <label class="holiday-choice"><input id="holiday" type="checkbox"> Holiday</label>
+    <div class="attendance-calendar-heading"><button type="button" id="attendancePrevMonth" aria-label="Previous month">‹</button><h3 id="attendanceMonthLabel"></h3><button type="button" id="attendanceNextMonth" aria-label="Next month">›</button></div>
+    <div id="attendanceCalendar" class="attendance-calendar" role="group" aria-label="Attendance calendar"></div>
+    <div class="attendance-legend"><span><i class="attendance-present"></i>Present</span><span><i class="attendance-absent"></i>Absent</span><span><i class="attendance-holiday"></i>Holiday</span><span><i class="attendance-unmarked"></i>Not marked</span></div>
+    <p class="form-hint">Click a date to toggle present or absent. Official holidays remain marked as holidays.</p>
+    <button id="present">Mark present</button>
+    <button id="absent">Mark absent</button>
+    <button id="markAllPresent" type="button">Mark all present</button>
+    <button id="markAllAbsent" type="button">Mark all absent</button>
+    <p id="attendanceStatus" aria-live="polite"></p>
+    <h3>Attendance for selected date</h3>
+    <div class="scroll"><table><thead><tr><th>Student</th><th>ID</th><th>Status</th><th>Actions</th></tr></thead><tbody id="attendanceRoster"></tbody></table></div>
+    <label>Government holiday dates (YYYY-MM-DD, one per line)<textarea id="holidayDates" rows="4"></textarea></label>
+    <button type="button" id="saveHolidays">Save holiday dates</button>
+    <h3>History</h3><ul id="history"></ul>
+    <h3>All students</h3><div id="summary"></div>
+    </section>
+  </section>
+
+  <section class="page">
+    <div class="page-heading"><div><p class="eyebrow">Performance</p><h2>Analytics</h2><p>Explore class, subject, and student performance from saved results.</p></div></div>
+    <div class="filter-row analytics-filters">
+      <label>Semester<select id="analyticsSemester"><option value="all">All semesters</option></select></label>
+      <label>Subject<select id="analyticsSubject"><option value="all">All subjects</option></select></label>
+    </div>
+    <div id="classStats" class="grid"></div>
+    <div class="analytics-grid">
+      <section class="workspace-panel"><h3>Subject-wise comparison</h3><div id="subjectStats"></div></section>
+      <section class="workspace-panel"><h3>Grade distribution</h3><p class="form-hint">Select a grade band to explore anonymized class statistics.</p><div id="analyticsDistribution"></div><div id="gradeExplorerDetail" aria-live="polite"></div></section>
+      <section class="workspace-panel"><h3>GPA distribution</h3><div id="gpaDistribution"></div></section>
+      <section class="workspace-panel"><h3>Semester history</h3><label>Student<select id="person"></select></label><div id="terms"></div></section>
+      <section class="workspace-panel"><h3>Compare students</h3><p id="compareHelp">Choose two or more students to compare.</p><div id="compareChoices" class="compare-choices" role="group" aria-describedby="compareHelp"></div><div id="compare" class="scroll"></div></section>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="page-heading"><div><p class="eyebrow">Academic management</p><h2>Subjects</h2><p>Maintain the subject catalog used across academic records.</p></div></div>
+    <section class="workspace-panel">
+      <form id="subjectForm" class="compact-form">
+        <input id="subjectId" type="hidden">
+        <label>Subject code<input id="subjectCode" required></label><label>Subject name<input id="subjectName" required></label>
+        <label>Department<input id="subjectDepartment"></label><label>Semester<input id="subjectSemester"></label>
+        <label>Maximum marks<input id="subjectMax" type="number" min="1" value="100" required></label>
+        <label>Passing marks<input id="subjectPass" type="number" min="0" value="35" required></label>
+        <label>Credits<input id="subjectCredits" type="number" min="0.1" step="0.1" value="1" required></label>
+        <div><button class="primary" type="submit">Save subject</button><button id="subjectCancel" type="button" hidden>Cancel edit</button></div>
+      </form>
+      <div class="scroll"><table><thead><tr><th>Code</th><th>Subject</th><th>Department</th><th>Semester</th><th>Max marks</th><th>Pass marks</th><th>Credits</th><th>Actions</th></tr></thead><tbody id="subjects"></tbody></table></div>
+    </section>
+  </section>
+
+  <section class="page">
+    <div class="page-heading"><div><p class="eyebrow">Performance</p><h2>Top performers &amp; progress</h2><p>Rank students and follow semester results using saved grades.</p></div></div>
+    <label>Semester<select id="performanceSemester"><option value="all">All semesters</option></select></label>
+    <div id="topPerformers" class="performer-podium"></div>
+    <section class="workspace-panel"><h3>Class ranking</h3><div class="scroll"><table><thead><tr><th>Rank</th><th>Student</th><th>Semester</th><th>Percentage</th><th>GPA</th><th>Grade</th></tr></thead><tbody id="rankingTable"></tbody></table></div></section>
+    <section class="workspace-panel"><h3>Student progress</h3><label>Student<select id="progressStudent"></select></label><div id="progress"></div></section>
+    <section class="workspace-panel">
+      <h3>Goal tracking</h3>
+      <div class="filter-row">
+        <label>Student<select id="goalStudent"></select></label>
+        <label>Goal type<select id="goalType"><option value="gpa">GPA (10-point)</option><option value="percentage">Percentage</option></select></label>
+        <label>Target<input id="goalTarget" type="number" min="0.1" max="10" step="0.1" inputmode="decimal"></label>
+      </div>
+      <button type="button" id="saveGoal" class="primary">Save goal</button>
+      <p id="goalSaveMessage" role="status"></p>
+      <p id="goalMessage" aria-live="polite"></p>
+      <div id="goalProgress"></div>
+    </section>
+  </section>
+
+  <section class="page">
+    <div class="page-heading"><div><p class="eyebrow">Performance</p><h2>Reports</h2><p>Build printable reports from saved student and attendance data.</p></div></div>
+    <section class="workspace-panel">
+      <form id="reportForm" class="filter-row">
+        <label>Report type<select id="reportType"><option value="class">Class performance</option><option value="student">Individual student</option><option value="subject">Subject performance</option><option value="attendance">Attendance</option></select></label>
+        <label>Student<select id="reportStudent"></select></label>
+        <label>Semester<select id="reportSemester"><option value="all">All semesters</option></select></label>
+        <button class="primary" type="submit">Generate report</button>
+      </form>
+      <div class="table-actions"><button id="reportCsv" type="button">Download CSV (Excel)</button><button id="reportPrint" type="button">Print / Save PDF</button></div>
+      <div id="reportOutput" class="scroll" aria-live="polite"></div>
+    </section>
+  </section>
+
+  <section class="page">
+    <div class="page-heading"><div><p class="eyebrow">Schedule</p><h2>Timetable &amp; examinations</h2><p>Keep class schedules and examination dates in one workspace.</p></div></div>
+    <section class="workspace-panel">
+      <h3>Timetable</h3>
+      <form id="timetableForm" class="compact-form">
+        <label>Subject<input id="scheduleSubject" required></label><label>Day<input id="scheduleDay" placeholder="Monday" required></label>
+        <label>Start time<input id="scheduleStart" type="time" required></label><label>End time<input id="scheduleEnd" type="time" required></label>
+        <label>Room / location<input id="scheduleLocation"></label><label>Faculty<input id="scheduleFaculty"></label>
+        <button class="primary" type="submit">Add timetable slot</button>
+      </form>
+      <div class="scroll"><table><thead><tr><th>Day</th><th>Time</th><th>Subject</th><th>Location</th><th>Faculty</th><th>Actions</th></tr></thead><tbody id="timetableRows"></tbody></table></div>
+    </section>
+    <section class="workspace-panel">
+      <h3>Examinations</h3>
+      <form id="examForm" class="compact-form">
+        <label>Examination<input id="examName" required></label><label>Subject<input id="examSubject" required></label>
+        <label>Date<input id="examDate" type="date" required></label><label>Result date<input id="examResultDate" type="date"></label>
+        <label>Status<select id="examStatus"><option>Scheduled</option><option>Completed</option><option>Results published</option></select></label>
+        <button class="primary" type="submit">Add examination</button>
+      </form>
+      <div class="scroll"><table><thead><tr><th>Examination</th><th>Subject</th><th>Date</th><th>Result date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="examRows"></tbody></table></div>
+    </section>
+  </section>
+
+  <section class="page">
+    <div class="page-heading"><div><p class="eyebrow">Communication</p><h2>Announcements &amp; notifications</h2><p>Publish local announcements and track notification read status.</p></div><button id="markAllRead" type="button">Mark all read</button></div>
+    <section class="workspace-panel">
+      <h3>Create announcement</h3>
+      <form id="announcementForm" class="compact-form">
+        <label>Title<input id="announcementTitle" required></label><label>Audience<select id="announcementAudience"><option>Everyone</option><option>Students</option><option>Faculty</option></select></label>
+        <label>Priority<select id="announcementPriority"><option>Normal</option><option>Important</option><option>Urgent</option></select></label>
+        <label>Publish date<input id="announcementDate" type="date" required></label>
+        <label class="form-wide">Description<textarea id="announcementDescription" rows="3" required></textarea></label>
+        <button class="primary" type="submit">Publish announcement</button>
+      </form>
+      <div id="announcements"></div>
+    </section>
+    <section class="workspace-panel"><h3>Notifications</h3><div id="notifications"></div></section>
+  </section>
+</div>
+</main>
+<footer>© 2026 Eduly</footer>
+<div id="printPreview" hidden>
+  <div class="preview-toolbar">
+    <div><b>Report card preview</b><small>Review before printing</small></div>
+    <button type="button" id="previewClose">Close</button>
+    <button type="button" class="primary" id="previewPrint">Print report</button>
+  </div>
+  <div id="previewReport" class="preview-report"></div>
+</div>
+<div id="batchReportPrint" hidden></div>
+<script src="./js/storage.js"></script>
+<script src="./js/ui.js"></script>
+<script src="./js/app.js"></script>
+<script src="./js/extras.js"></script>
+<script src="./js/analytics.js"></script>
+<script src="./js/text-motion.js"></script>
+<script src="./js/features.js"></script>
+<script src="./js/exclusive.js"></script>
+<script src="./js/workspace.js"></script>
+<script src="./js/motion.js"></script>
+<div id="toast" role="status"></div>
+</body>
+</html>

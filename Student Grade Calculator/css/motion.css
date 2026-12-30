@@ -1,0 +1,180 @@
+:root{
+  --motion-fast:140ms;
+  --motion-medium:240ms;
+  --motion-slow:480ms;
+  --motion-ease:cubic-bezier(.2,.8,.2,1);
+  --motion-spring:cubic-bezier(.22,.8,.25,1);
+}
+@property --gpa-angle{
+  syntax:"<angle>";
+  inherits:false;
+  initial-value:0deg;
+}
+
+html{scroll-behavior:smooth}
+
+.motion-reveal.motion-pending{
+  opacity:0;
+  transform:translateY(12px);
+}
+.motion-reveal.motion-playing{
+  animation:motionReveal var(--motion-slow) var(--motion-ease) var(--motion-delay,0ms) both;
+}
+@keyframes motionReveal{
+  to{opacity:1;transform:translateY(0)}
+}
+
+.motion-tilt{
+  transform-style:preserve-3d;
+  transition:transform var(--motion-medium) var(--motion-ease),border-color var(--motion-medium),box-shadow var(--motion-medium);
+}
+.dashboard-panel,.workspace-panel,.stat,.announcement,.performer-card{
+  transition:transform var(--motion-medium) var(--motion-ease),border-color var(--motion-medium),box-shadow var(--motion-medium),background-color var(--motion-medium);
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .motion-tilt:not(.motion-pending):hover{
+    transform:perspective(900px) rotateX(var(--motion-tilt-x,0deg)) rotateY(var(--motion-tilt-y,0deg)) translateY(-3px);
+  }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .workspace-panel:hover,.announcement:hover,.performer-card:hover{
+    transform:translateY(-3px);
+    border-color:rgba(var(--accent-rgb),.38);
+    box-shadow:var(--shadow-raised),var(--inset);
+  }
+}
+
+button:disabled,button[aria-disabled="true"]{
+  cursor:not-allowed;
+  opacity:.52;
+  transform:none!important;
+  box-shadow:none!important;
+  filter:saturate(.55);
+}
+button[aria-busy="true"]{pointer-events:none;opacity:.76}
+button[aria-busy="true"]::after{
+  content:"";
+  display:inline-block;
+  width:.85em;
+  height:.85em;
+  margin-left:.55em;
+  vertical-align:-.1em;
+  border:2px solid currentColor;
+  border-right-color:transparent;
+  border-radius:50%;
+  animation:motionSpin .7s linear infinite;
+}
+@keyframes motionSpin{to{transform:rotate(360deg)}}
+button:not(:disabled):active{transform:translateY(0) scale(.97)}
+
+#profileDropdown:not([hidden]),
+#globalSearchResults:not([hidden]),
+#commandPalette:not([hidden]),
+.modal:not([hidden]){
+  animation:motionPop var(--motion-medium) var(--motion-spring) both;
+  transform-origin:top right;
+}
+#commandPalette:not([hidden]){transform-origin:top center}
+.modal:not([hidden]) .modal-card{animation:motionPop var(--motion-medium) var(--motion-spring) both}
+@keyframes motionPop{
+  from{opacity:0;transform:translateY(8px) scale(.98)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+#sidebar .nav-group-items{
+  display:grid;
+  max-height:32rem;
+  overflow:hidden;
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+  transition:max-height var(--motion-medium) var(--motion-ease),opacity var(--motion-fast),transform var(--motion-medium) var(--motion-ease),visibility var(--motion-medium);
+}
+#sidebar .nav-group-toggle[aria-expanded="false"]+.nav-group-items{
+  display:grid;
+  max-height:0;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(-4px);
+  pointer-events:none;
+}
+body.sidebar-collapsed #sidebar .nav-group-toggle[aria-expanded="false"]+.nav-group-items{
+  max-height:32rem;
+  opacity:1;
+  visibility:visible;
+  transform:none;
+  pointer-events:auto;
+}
+
+button:not(:disabled) .ripple{pointer-events:none}
+tbody tr{transition:background-color var(--motion-fast),color var(--motion-fast)}
+tbody tr:hover{background-color:rgba(var(--accent-rgb),.055)}
+.notification-item,.quick-actions button,.compare-choice{
+  transition:transform var(--motion-fast) var(--motion-spring),background-color var(--motion-fast),border-color var(--motion-fast),box-shadow var(--motion-fast);
+}
+.recent-record{
+  width:100%;
+  margin:0;
+  padding:8px 2px;
+  border:0;
+  border-radius:7px;
+  background:transparent;
+  box-shadow:none;
+  color:var(--muted);
+  text-align:left;
+  font-size:.76rem;
+  transition:padding var(--motion-fast),color var(--motion-fast),background-color var(--motion-fast);
+}
+.recent-record:hover{padding-left:7px;color:var(--navy);background:rgba(var(--accent-rgb),.06);box-shadow:none}
+.progress-track>i,.bar{transition:width .72s var(--motion-ease)}
+.chart-column{position:relative}
+.chart-column[title]{cursor:help}
+.chart-column[title]:hover i{filter:brightness(1.12);transform:scaleX(1.08);transform-origin:bottom}
+.chart-column i{transition:height .72s var(--motion-ease),filter var(--motion-fast),transform var(--motion-fast)}
+.motion-gradient-text{
+  color:var(--copper);
+}
+.motion-gradient-text .text-motion-unit{
+  color:var(--copper);
+  background:linear-gradient(100deg,var(--copper),var(--copper-soft),var(--sage),var(--copper));
+  background-size:220% 100%;
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.text-motion-visible .motion-gradient-text .text-motion-unit{
+  animation:textMotionRise .62s cubic-bezier(.2,.8,.2,1) var(--text-motion-delay,0ms) both,motionGradient 1.4s var(--motion-ease) both;
+}
+@keyframes motionGradient{from{background-position:100% 0}to{background-position:0 0}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .motion-reveal.motion-pending{opacity:1;transform:none}
+  .motion-reveal.motion-playing{animation:none}
+  .motion-gradient-text{animation:none}
+  button[aria-busy="true"]::after{animation:none}
+  button:active,.dashboard-panel:hover,.workspace-panel:hover,.stat:hover,.announcement:hover,.performer-card:hover,.motion-tilt:hover{transform:none!important}
+}
+
+@media print{
+  .text-motion-ready .text-motion-unit,.motion-reveal{
+    opacity:1!important;
+    transform:none!important;
+    animation:none!important;
+  }
+  body.print-batch-report-cards>:not(#batchReportPrint){display:none!important}
+  body.print-batch-report-cards>#batchReportPrint{
+    position:static!important;
+    display:block!important;
+    width:100%;
+    padding:0;
+  }
+  body.print-batch-report-cards #batchReportPrint .report-card{
+    break-after:page;
+    page-break-after:always;
+  }
+  body.print-batch-report-cards #batchReportPrint .report-card:last-child{
+    break-after:auto;
+    page-break-after:auto;
+  }
+}
