@@ -1,4 +1,6 @@
-# Eduly: Academic Management Workspace
+# Eduly
+### Smart Student Grade Calculator
+*A smarter way to calculate, track and understand academic performance.*
 
 ## Live demo
 - Netlify: Deployment URL not supplied; live status is unverified.
